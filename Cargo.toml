@@ -1,0 +1,22 @@
+[package]
+name = "slate"
+version = "0.1.0"
+edition = "2021"
+description = "Lightweight Three.js-style 2D rendering library built on wgpu"
+
+[dependencies]
+wgpu = "30"
+glam = { version = "0.34", features = ["bytemuck"] }
+bytemuck = { version = "1.25", features = ["derive"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wgpu = { version = "30", features = ["webgpu", "webgl"] }
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+js-sys = "0.3"
+web-sys = { version = "0.3", features = ["Window", "Document", "HtmlCanvasElement", "OffscreenCanvas"] }
+
+[dev-dependencies]
+winit = "0.30"
+pollster = "1.0"
