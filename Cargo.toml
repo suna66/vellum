@@ -1,5 +1,5 @@
 [package]
-name = "slate"
+name = "vellum"
 version = "0.1.0"
 edition = "2021"
 description = "Lightweight Three.js-style 2D rendering library built on wgpu"

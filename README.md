@@ -1,6 +1,6 @@
-# slate
+# vellum
 
-`slate` is a lightweight, Three.js-inspired 2D rendering library crate built with Rust and `wgpu` (v30).
+`vellum` is a lightweight, Three.js-inspired 2D rendering library crate built with Rust and `wgpu` (v30).
 It targets both native platforms and WebAssembly (`wasm32-unknown-unknown`, including Web Worker `OffscreenCanvas`).
 
 ## Features
@@ -13,11 +13,11 @@ It targets both native platforms and WebAssembly (`wasm32-unknown-unknown`, incl
 
 ## Installation
 
-Add `slate` to your `Cargo.toml`:
+Add `vellum` to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-slate = { path = "." } # or specify a version
+vellum = { path = "." } # or specify a version
 glam = { version = "0.34", features = ["bytemuck"] }
 wgpu = "30"
 ```

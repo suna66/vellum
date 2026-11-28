@@ -47,3 +47,6 @@ htmlcov/
 *.swp
 *.swo
 *~
+
+##
+specs/
