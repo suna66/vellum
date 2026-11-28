@@ -28,7 +28,7 @@ wgpu = "30"
 
 ```rust
 use glam::{Vec2, Vec3};
-use slate::{
+use vellum::{
     BlendMode, FilterMode, InstancedMesh, Mesh, MeshBasicMaterial, OrthographicCamera,
     PlaneGeometry, Scene, Texture,
 };
@@ -68,7 +68,7 @@ bullets.set_transform_at(1, Vec3::new(80.0, -20.0, 0.0), 1.57, Vec2::new(-1.0, 1
 bullets.set_color_at(1, [0.4, 0.8, 1.0, 1.0]);
 
 // Selection box & vector polyline using LineBasicMaterial
-use plane::{LineBasicMaterial, LineGeometry, LineTopology, ShaderMaterial};
+use vellum::{LineBasicMaterial, LineGeometry, LineTopology, ShaderMaterial};
 
 let selection_box = Mesh::new(
     LineGeometry::rect(72.0, 72.0),
@@ -101,7 +101,7 @@ scene.add_mesh(effect_quad);
 ### 2. Initializing the Renderer and Rendering
 
 ```rust
-use plane::Renderer;
+use vellum::Renderer;
 
 // Native (pass any wgpu::SurfaceTarget)
 let mut renderer = Renderer::new(window, 800, 600).await?;

@@ -1,6 +1,6 @@
 # OrthographicCamera
 
-Module: `slate::camera`
+Module: `vellum::camera`
 
 An orthographic camera modeled after Three.js `OrthographicCamera`. Supports translation, Z-axis rotation, and scaling/flipping in its view matrix.
 

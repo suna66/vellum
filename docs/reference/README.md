@@ -1,6 +1,6 @@
-# slate API Reference
+# vellum API Reference
 
-Detailed reference documentation for all public modules, types, and methods in the `slate` crate.
+Detailed reference documentation for all public modules, types, and methods in the `vellum` crate.
 
 ## Contents
 
@@ -9,33 +9,33 @@ Detailed reference documentation for all public modules, types, and methods in t
 - [Geometries, Textures, RenderTargets & Materials](geometry-and-material.md) — `PlaneGeometry`, `LineGeometry`, `Texture`, `RenderTarget`, `MeshBasicMaterial`, `ShaderMaterial`, and `LineBasicMaterial`
 - [Mesh / InstancedMesh / Scene](mesh-and-scene.md) — Single meshes, instanced meshes (with custom `vec4<f32>` attributes), and flat scene management
 
-## Public Symbols (`slate::*`)
+## Public Symbols (`vellum::*`)
 
 | Symbol | Module | Description |
 | --- | --- | --- |
-| `Renderer<'window>` | `slate::renderer` | `wgpu`-backed 2D renderer |
-| `RenderError` | `slate::renderer` | Error type returned during renderer initialization |
-| `RenderTarget` | `slate::render_target` | Offscreen RGBA8 render target that can also be sampled as a `Texture` |
-| `OrthographicCamera` | `slate::camera` | 2D / orthographic camera |
-| `Geometry` | `slate::geometries` | Enum wrapping `PlaneGeometry` or `LineGeometry` |
-| `PlaneGeometry` | `slate::geometries` | 4-vertex, 6-index centered quad geometry |
-| `LineGeometry` | `slate::geometries` | Geometry for `LineList` and `LineStrip` line primitives |
-| `Vertex` | `slate::geometries` | Vertex struct used by geometries |
-| `Texture` | `slate::texture` | Reference-counted RGBA8 2D texture (supports partial updates via `write_region`) |
-| `FilterMode` | `slate::texture` | Texture sampling filter (`Linear` / `Nearest`) |
-| `WrapMode` | `slate::texture` | Texture UV wrap mode (`ClampToEdge` / `Repeat` / `MirrorRepeat`) |
-| `TextureError` | `slate::texture` | Error type returned when creating, updating, decoding, or reading back a `Texture` / `RenderTarget` |
-| `Material` | `slate::materials` | Enum wrapping `MeshBasicMaterial`, `ShaderMaterial`, or `LineBasicMaterial` |
-| `BlendMode` | `slate::materials` | Material blend mode (`Normal` / `Additive` / `Multiply` / `Erase` / `Max`) |
-| `LineTopology` | `slate::materials` | Line primitive topology (`LineList` / `LineStrip`) |
-| `MeshBasicMaterial` | `slate::materials` | Unlit material with tint, opacity, blend mode, UV offset/repeat, and optional texture |
-| `ShaderMaterial` | `slate::materials` | Custom WGSL fragment shader material with custom uniform bytes |
-| `LineBasicMaterial` | `slate::materials` | Solid-color line material for `LineList` / `LineStrip` primitives |
-| `Mesh` | `slate::mesh` | Standard single-instance 2D mesh or line object |
-| `InstancedMesh` | `slate::mesh` | Instanced 2D mesh with per-instance transforms, colors, and custom `vec4<f32>` data |
-| `Scene` | `slate::scene` | Flat container holding `Mesh` and `InstancedMesh` objects |
-| `SceneObject` | `slate::scene` | Enum stored in `Scene` (`Mesh` or `InstancedMesh`) |
-| `ObjectId` | `slate::scene` | Opaque handle identifying an object inside a `Scene` |
+| `Renderer<'window>` | `vellum::renderer` | `wgpu`-backed 2D renderer |
+| `RenderError` | `vellum::renderer` | Error type returned during renderer initialization |
+| `RenderTarget` | `vellum::render_target` | Offscreen RGBA8 render target that can also be sampled as a `Texture` |
+| `OrthographicCamera` | `vellum::camera` | 2D / orthographic camera |
+| `Geometry` | `vellum::geometries` | Enum wrapping `PlaneGeometry` or `LineGeometry` |
+| `PlaneGeometry` | `vellum::geometries` | 4-vertex, 6-index centered quad geometry |
+| `LineGeometry` | `vellum::geometries` | Geometry for `LineList` and `LineStrip` line primitives |
+| `Vertex` | `vellum::geometries` | Vertex struct used by geometries |
+| `Texture` | `vellum::texture` | Reference-counted RGBA8 2D texture (supports partial updates via `write_region`) |
+| `FilterMode` | `vellum::texture` | Texture sampling filter (`Linear` / `Nearest`) |
+| `WrapMode` | `vellum::texture` | Texture UV wrap mode (`ClampToEdge` / `Repeat` / `MirrorRepeat`) |
+| `TextureError` | `vellum::texture` | Error type returned when creating, updating, decoding, or reading back a `Texture` / `RenderTarget` |
+| `Material` | `vellum::materials` | Enum wrapping `MeshBasicMaterial`, `ShaderMaterial`, or `LineBasicMaterial` |
+| `BlendMode` | `vellum::materials` | Material blend mode (`Normal` / `Additive` / `Multiply` / `Erase` / `Max`) |
+| `LineTopology` | `vellum::materials` | Line primitive topology (`LineList` / `LineStrip`) |
+| `MeshBasicMaterial` | `vellum::materials` | Unlit material with tint, opacity, blend mode, UV offset/repeat, and optional texture |
+| `ShaderMaterial` | `vellum::materials` | Custom WGSL fragment shader material with custom uniform bytes |
+| `LineBasicMaterial` | `vellum::materials` | Solid-color line material for `LineList` / `LineStrip` primitives |
+| `Mesh` | `vellum::mesh` | Standard single-instance 2D mesh or line object |
+| `InstancedMesh` | `vellum::mesh` | Instanced 2D mesh with per-instance transforms, colors, and custom `vec4<f32>` data |
+| `Scene` | `vellum::scene` | Flat container holding `Mesh` and `InstancedMesh` objects |
+| `SceneObject` | `vellum::scene` | Enum stored in `Scene` (`Mesh` or `InstancedMesh`) |
+| `ObjectId` | `vellum::scene` | Opaque handle identifying an object inside a `Scene` |
 
 ## Shared Pipeline Conventions
 

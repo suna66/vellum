@@ -1,6 +1,6 @@
 # Renderer / RenderError
 
-Module: `slate::renderer`
+Module: `vellum::renderer`
 
 ## `Renderer<'window>`
 

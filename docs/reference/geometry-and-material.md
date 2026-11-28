@@ -1,6 +1,6 @@
 # Geometries, Textures, RenderTargets & Materials
 
-## `PlaneGeometry` (`slate::geometries::plane`)
+## `PlaneGeometry` (`vellum::geometries::plane`)
 
 A 4-vertex, 6-index rectangular quad centered at `(0.0, 0.0, 0.0)`. Backed by `Arc`, so `clone()` is inexpensive and shares GPU vertex and index buffers across meshes.
 
@@ -23,7 +23,7 @@ Indices are `[0, 1, 2, 0, 2, 3]` (counter-clockwise).
 
 ---
 
-## `LineGeometry` (`slate::geometries::line`)
+## `LineGeometry` (`vellum::geometries::line`)
 
 Geometry for line primitives (`LineList` or `LineStrip`) paired with `LineBasicMaterial`. Uses `u32` indices and shares the same `Vertex` layout as `PlaneGeometry`.
 
@@ -41,7 +41,7 @@ pub fn indices(&self) -> &[u32]
 
 ---
 
-## `Geometry` (`slate::geometries`)
+## `Geometry` (`vellum::geometries`)
 
 ```rust
 #[derive(Clone, Debug)]
@@ -55,7 +55,7 @@ Both `PlaneGeometry` and `LineGeometry` implement `Into<Geometry>`.
 
 ---
 
-## `Vertex` (`slate::geometries`)
+## `Vertex` (`vellum::geometries`)
 
 ```rust
 #[repr(C)]
@@ -70,7 +70,7 @@ pub struct Vertex {
 
 ---
 
-## `Texture`, `FilterMode`, `WrapMode`, `TextureError` (`slate::texture`)
+## `Texture`, `FilterMode`, `WrapMode`, `TextureError` (`vellum::texture`)
 
 ```rust
 pub enum FilterMode { Linear, Nearest }
@@ -111,7 +111,7 @@ impl Texture {
 
 ---
 
-## `RenderTarget` (`slate::render_target`)
+## `RenderTarget` (`vellum::render_target`)
 
 Offscreen RGBA8 render target that can be bound via `Renderer::set_render_target(Some(&target))` and also sampled as a `Texture` in materials.
 
@@ -136,7 +136,7 @@ impl RenderTarget {
 
 ---
 
-## `BlendMode` & `LineTopology` (`slate::materials`)
+## `BlendMode` & `LineTopology` (`vellum::materials`)
 
 ```rust
 pub enum BlendMode {
@@ -155,7 +155,7 @@ pub enum LineTopology {
 
 ---
 
-## `MeshBasicMaterial` (`slate::materials::basic`)
+## `MeshBasicMaterial` (`vellum::materials::basic`)
 
 ```rust
 #[derive(Clone, Debug)]
@@ -177,7 +177,7 @@ When `texture` is a `RenderTarget`-backed `Texture`, `MeshBasicMaterial` automat
 
 ---
 
-## `ShaderMaterial` (`slate::materials::shader`)
+## `ShaderMaterial` (`vellum::materials::shader`)
 
 Allows running custom WGSL fragment shaders with user-defined uniform data and an optional texture (for procedural grids, brush textures, outlines, UV scrolling, color grading, etc.).
 
@@ -221,7 +221,7 @@ Your WGSL should provide `@fragment fn fs_main(in: VertexOutput) -> @location(0)
 
 ---
 
-## `LineBasicMaterial` (`slate::materials::line`)
+## `LineBasicMaterial` (`vellum::materials::line`)
 
 Material for rendering line primitives (`LineList` or `LineStrip`) such as selection frames, guide lines, vector paths, and debug collision boxes.
 
@@ -241,7 +241,7 @@ Builders: `new()`, `with_color()`, `with_opacity()`, `with_blending()`, `with_to
 
 ---
 
-## `Material` (`slate::materials`)
+## `Material` (`vellum::materials`)
 
 ```rust
 #[derive(Clone, Debug)]

@@ -3,7 +3,7 @@ use std::time::Instant;
 
 use bytemuck::{Pod, Zeroable};
 use glam::{Vec2, Vec3};
-use slate::{
+use vellum::{
     BlendMode, FilterMode, InstancedMesh, LineBasicMaterial, LineGeometry, LineTopology, Mesh,
     MeshBasicMaterial, ObjectId, OrthographicCamera, PlaneGeometry, Renderer, Scene,
     ShaderMaterial, Texture,
@@ -102,7 +102,7 @@ impl ApplicationHandler for DemoApp {
         }
 
         let attrs = WindowAttributes::default()
-            .with_title("plane.rs - Mesh, InstancedMesh, ShaderMaterial & LineBasicMaterial Demo")
+            .with_title("vellum - Mesh, InstancedMesh, ShaderMaterial & LineBasicMaterial Demo")
             .with_inner_size(LogicalSize::new(800.0, 600.0));
         let window = Arc::new(
             event_loop

@@ -62,7 +62,7 @@ impl PipelineCache {
         surface_format: wgpu::TextureFormat,
     ) -> Self {
         let builtin_shader = device.create_shader_module(wgpu::ShaderModuleDescriptor {
-            label: Some("Slate Builtin Shader"),
+            label: Some("Vellum Builtin Shader"),
             source: wgpu::ShaderSource::Wgsl(include_str!("shaders/shader.wgsl").into()),
         });
         let mut cache = Self {
@@ -130,7 +130,7 @@ impl PipelineCache {
             }
             (PipelineKind::Shader { blending, .. }, Some((_, wgsl_source, _))) => {
                 let shader_module = device.create_shader_module(wgpu::ShaderModuleDescriptor {
-                    label: Some("Slate Custom Shader"),
+                    label: Some("Vellum Custom Shader"),
                     source: wgpu::ShaderSource::Wgsl(wgsl_source.as_str().into()),
                 });
                 let blend_state = custom_shader_blend(*blending);
@@ -384,11 +384,11 @@ impl<'window> Renderer<'window> {
             let mut encoder = self
                 .device
                 .create_command_encoder(&wgpu::CommandEncoderDescriptor {
-                    label: Some("Slate Clear Encoder"),
+                    label: Some("Vellum Clear Encoder"),
                 });
             {
                 let _pass = encoder.begin_render_pass(&wgpu::RenderPassDescriptor {
-                    label: Some("Slate Clear RenderTarget Pass"),
+                    label: Some("Vellum Clear RenderTarget Pass"),
                     color_attachments: &[Some(wgpu::RenderPassColorAttachment {
                         view: &view,
                         depth_slice: None,
@@ -417,11 +417,11 @@ impl<'window> Renderer<'window> {
         let mut encoder = self
             .device
             .create_command_encoder(&wgpu::CommandEncoderDescriptor {
-                label: Some("Slate Clear Screen Encoder"),
+                label: Some("Vellum Clear Screen Encoder"),
             });
         {
             let _pass = encoder.begin_render_pass(&wgpu::RenderPassDescriptor {
-                label: Some("Slate Clear Screen Pass"),
+                label: Some("Vellum Clear Screen Pass"),
                 color_attachments: &[Some(wgpu::RenderPassColorAttachment {
                     view: &view,
                     depth_slice: None,
@@ -531,12 +531,12 @@ impl<'window> Renderer<'window> {
         let mut encoder = self
             .device
             .create_command_encoder(&wgpu::CommandEncoderDescriptor {
-                label: Some("Slate Render Encoder"),
+                label: Some("Vellum Render Encoder"),
             });
 
         {
             let mut render_pass = encoder.begin_render_pass(&wgpu::RenderPassDescriptor {
-                label: Some("Slate Render Pass"),
+                label: Some("Vellum Render Pass"),
                 color_attachments: &[Some(wgpu::RenderPassColorAttachment {
                     view: &view,
                     depth_slice: None,

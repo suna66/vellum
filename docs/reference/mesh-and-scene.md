@@ -1,6 +1,6 @@
 # Mesh / InstancedMesh / Scene
 
-## `Mesh` (`slate::mesh`)
+## `Mesh` (`vellum::mesh`)
 
 A standard single-instance 2D mesh. Internally backed by a 1-element instance buffer (identity matrix, white color, and zero custom vector) so it shares the exact same render pipeline and WGSL shader as `InstancedMesh`.
 
@@ -37,7 +37,7 @@ pub fn as_line_material_mut(&mut self) -> Option<&mut LineBasicMaterial>
 
 ---
 
-## `InstancedMesh` (`slate::mesh`)
+## `InstancedMesh` (`vellum::mesh`)
 
 An instanced 2D mesh supporting up to `max_count` independently transformed, colored, and custom-attributed instances. Tracks a dirty range and uploads only modified instance slices to the GPU instance buffer (`VertexStepMode::Instance`) when rendering.
 
@@ -120,7 +120,7 @@ Sets the custom `vec4<f32>` payload (e.g., `[pressure, tilt_x, tilt_y, seed]`) f
 
 ---
 
-## `Scene` / `SceneObject` / `ObjectId` (`slate::scene`)
+## `Scene` / `SceneObject` / `ObjectId` (`vellum::scene`)
 
 A flat container holding `Mesh` and `InstancedMesh` objects in insertion order.
 

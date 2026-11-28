@@ -475,9 +475,9 @@ impl Texture {
             };
             let texture = device.create_texture(&wgpu::TextureDescriptor {
                 label: Some(if self.inner.is_render_target {
-                    "Slate RenderTarget Texture"
+                    "Vellum RenderTarget Texture"
                 } else {
-                    "Slate Texture"
+                    "Vellum Texture"
                 }),
                 size,
                 mip_level_count: 1,

@@ -3,7 +3,7 @@ use std::time::Instant;
 
 use bytemuck::{Pod, Zeroable};
 use glam::{Vec2, Vec3};
-use slate::{
+use vellum::{
     BlendMode, FilterMode, InstancedMesh, LineBasicMaterial, LineGeometry, LineTopology, Mesh,
     MeshBasicMaterial, OrthographicCamera, PlaneGeometry, RenderTarget, Renderer, Scene,
     ShaderMaterial, Texture,
@@ -420,7 +420,7 @@ impl ApplicationHandler for DemoV02App {
         }
 
         let attrs = WindowAttributes::default()
-            .with_title("slate v0.2 - RenderTarget, Erase/Max/Multiply, Scissor, write_region/read_pixels, set_custom_at (LMB=Paint RMB=Erase C=Clear S=Snapshot U=Restore)")
+            .with_title("vellum v0.2 - RenderTarget, Erase/Max/Multiply, Scissor, write_region/read_pixels, set_custom_at (LMB=Paint RMB=Erase C=Clear S=Snapshot U=Restore)")
             .with_inner_size(LogicalSize::new(CANVAS_WIDTH as f64, CANVAS_HEIGHT as f64));
         let window = Arc::new(
             event_loop
