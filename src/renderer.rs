@@ -2,6 +2,7 @@ use std::collections::HashMap;
 use std::fmt;
 
 use bytemuck::{Pod, Zeroable};
+use glam::Mat4;
 use wgpu::util::DeviceExt;
 
 use crate::camera::OrthographicCamera;
@@ -508,13 +509,10 @@ impl<'window> Renderer<'window> {
             texture_format: self.texture_format,
         };
 
-        let draws: Vec<PreparedDraw> = scene
-            .objects()
-            .filter_map(|obj| match obj {
-                SceneObject::Mesh(mesh) => mesh.prepare_draw(&ctx),
-                SceneObject::InstancedMesh(instanced) => instanced.prepare_draw(&ctx),
-            })
-            .collect();
+        let mut draws = Vec::new();
+        for obj in scene.objects() {
+            collect_object_draws(obj, Mat4::IDENTITY, &ctx, &mut draws);
+        }
 
         for draw in &draws {
             self.pipeline_cache.ensure_pipeline(
@@ -588,6 +586,35 @@ impl<'window> Renderer<'window> {
             self.queue.present(frame);
             if suboptimal {
                 self.surface.configure(&self.device, &self.config);
+            }
+        }
+    }
+}
+
+fn collect_object_draws(
+    obj: &SceneObject,
+    parent_world: Mat4,
+    ctx: &RenderContext<'_>,
+    draws: &mut Vec<PreparedDraw>,
+) {
+    match obj {
+        SceneObject::Mesh(mesh) => {
+            if let Some(draw) = mesh.prepare_draw(ctx, parent_world) {
+                draws.push(draw);
+            }
+        }
+        SceneObject::InstancedMesh(instanced) => {
+            if let Some(draw) = instanced.prepare_draw(ctx, parent_world) {
+                draws.push(draw);
+            }
+        }
+        SceneObject::Group(group) => {
+            if !group.visible {
+                return;
+            }
+            let world = parent_world * group.model_matrix();
+            for child in group.children() {
+                collect_object_draws(child, world, ctx, draws);
             }
         }
     }

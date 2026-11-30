@@ -1,4 +1,4 @@
-# Mesh / InstancedMesh / Scene
+# Mesh / InstancedMesh / Group / Scene
 
 ## `Mesh` (`vellum::mesh`)
 
@@ -120,9 +120,66 @@ Sets the custom `vec4<f32>` payload (e.g., `[pressure, tilt_x, tilt_y, seed]`) f
 
 ---
 
+## `Group` (`vellum::scene`)
+
+A hierarchical container node (equivalent to `THREE.Group`) that holds `Mesh`, `InstancedMesh`, and nested `Group` children. During rendering, its `model_matrix()` is multiplied into all descendant transforms (`parent_world * child_local`), and setting `visible = false` hides the entire subtree.
+
+```rust
+#[derive(Clone, Debug)]
+pub struct Group {
+    pub position: Vec3,
+    pub rotation_z: f32,
+    pub scale: Vec2,
+    pub visible: bool,
+    // ...
+}
+```
+
+### Methods
+
+```rust
+pub fn new() -> Self
+pub fn model_matrix(&self) -> Mat4
+
+pub fn add(&mut self, object: impl Into<SceneObject>) -> ObjectId
+pub fn add_mesh(&mut self, mesh: Mesh) -> ObjectId
+pub fn add_instanced_mesh(&mut self, mesh: InstancedMesh) -> ObjectId
+pub fn add_group(&mut self, group: Group) -> ObjectId
+pub fn remove(&mut self, id: ObjectId) -> Option<SceneObject>
+
+pub fn get(&self, id: ObjectId) -> Option<&SceneObject>
+pub fn get_mut(&mut self, id: ObjectId) -> Option<&mut SceneObject>
+pub fn get_mesh(&self, id: ObjectId) -> Option<&Mesh>
+pub fn get_mesh_mut(&mut self, id: ObjectId) -> Option<&mut Mesh>
+pub fn get_instanced_mesh(&self, id: ObjectId) -> Option<&InstancedMesh>
+pub fn get_instanced_mesh_mut(&mut self, id: ObjectId) -> Option<&mut InstancedMesh>
+pub fn get_group(&self, id: ObjectId) -> Option<&Group>
+pub fn get_group_mut(&mut self, id: ObjectId) -> Option<&mut Group>
+
+pub fn find(&self, id: ObjectId) -> Option<&SceneObject>
+pub fn find_mut(&mut self, id: ObjectId) -> Option<&mut SceneObject>
+pub fn find_mesh(&self, id: ObjectId) -> Option<&Mesh>
+pub fn find_mesh_mut(&mut self, id: ObjectId) -> Option<&mut Mesh>
+pub fn find_instanced_mesh(&self, id: ObjectId) -> Option<&InstancedMesh>
+pub fn find_instanced_mesh_mut(&mut self, id: ObjectId) -> Option<&mut InstancedMesh>
+pub fn find_group(&self, id: ObjectId) -> Option<&Group>
+pub fn find_group_mut(&mut self, id: ObjectId) -> Option<&mut Group>
+pub fn world_matrix(&self, id: ObjectId) -> Option<Mat4>
+
+pub fn clear(&mut self)
+pub fn len(&self) -> usize
+pub fn is_empty(&self) -> bool
+pub fn iter(&self) -> impl Iterator<Item = (ObjectId, &SceneObject)>
+pub fn iter_mut(&mut self) -> impl Iterator<Item = (ObjectId, &mut SceneObject)>
+pub fn children(&self) -> impl Iterator<Item = &SceneObject>
+pub fn children_mut(&mut self) -> impl Iterator<Item = &mut SceneObject>
+```
+
+---
+
 ## `Scene` / `SceneObject` / `ObjectId` (`vellum::scene`)
 
-A flat container holding `Mesh` and `InstancedMesh` objects in insertion order.
+A scene container holding `Mesh`, `InstancedMesh`, and `Group` objects in insertion order.
 
 ```rust
 #[derive(Copy, Clone, Debug, PartialEq, Eq, Hash)]
@@ -132,6 +189,7 @@ pub struct ObjectId(u64);
 pub enum SceneObject {
     Mesh(Mesh),
     InstancedMesh(InstancedMesh),
+    Group(Group),
 }
 
 #[derive(Clone, Debug, Default)]
@@ -145,6 +203,7 @@ pub fn new() -> Self
 pub fn add(&mut self, object: impl Into<SceneObject>) -> ObjectId
 pub fn add_mesh(&mut self, mesh: Mesh) -> ObjectId
 pub fn add_instanced_mesh(&mut self, mesh: InstancedMesh) -> ObjectId
+pub fn add_group(&mut self, group: Group) -> ObjectId
 pub fn remove(&mut self, id: ObjectId) -> Option<SceneObject>
 
 pub fn get(&self, id: ObjectId) -> Option<&SceneObject>
@@ -153,12 +212,26 @@ pub fn get_mesh(&self, id: ObjectId) -> Option<&Mesh>
 pub fn get_mesh_mut(&mut self, id: ObjectId) -> Option<&mut Mesh>
 pub fn get_instanced_mesh(&self, id: ObjectId) -> Option<&InstancedMesh>
 pub fn get_instanced_mesh_mut(&mut self, id: ObjectId) -> Option<&mut InstancedMesh>
+pub fn get_group(&self, id: ObjectId) -> Option<&Group>
+pub fn get_group_mut(&mut self, id: ObjectId) -> Option<&mut Group>
+
+pub fn find(&self, id: ObjectId) -> Option<&SceneObject>
+pub fn find_mut(&mut self, id: ObjectId) -> Option<&mut SceneObject>
+pub fn find_mesh(&self, id: ObjectId) -> Option<&Mesh>
+pub fn find_mesh_mut(&mut self, id: ObjectId) -> Option<&mut Mesh>
+pub fn find_instanced_mesh(&self, id: ObjectId) -> Option<&InstancedMesh>
+pub fn find_instanced_mesh_mut(&mut self, id: ObjectId) -> Option<&mut InstancedMesh>
+pub fn find_group(&self, id: ObjectId) -> Option<&Group>
+pub fn find_group_mut(&mut self, id: ObjectId) -> Option<&mut Group>
+pub fn world_matrix(&self, id: ObjectId) -> Option<Mat4>
 
 pub fn clear(&mut self)
 pub fn len(&self) -> usize
 pub fn is_empty(&self) -> bool
 pub fn iter(&self) -> impl Iterator<Item = (ObjectId, &SceneObject)>
+pub fn iter_mut(&mut self) -> impl Iterator<Item = (ObjectId, &mut SceneObject)>
 pub fn objects(&self) -> impl Iterator<Item = &SceneObject>
+pub fn objects_mut(&mut self) -> impl Iterator<Item = &mut SceneObject>
 ```
 
-Both `Mesh` and `InstancedMesh` implement `Into<SceneObject>`, so any of `add`, `add_mesh`, or `add_instanced_mesh` can be used.
+`Mesh`, `InstancedMesh`, and `Group` all implement `Into<SceneObject>`, so any of `add`, `add_mesh`, `add_instanced_mesh`, or `add_group` can be used.

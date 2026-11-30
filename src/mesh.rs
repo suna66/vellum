@@ -362,14 +362,18 @@ impl Mesh {
         compose_transform_2d(self.position, self.rotation_z, self.scale)
     }
 
-    pub(crate) fn prepare_draw(&self, ctx: &RenderContext<'_>) -> Option<PreparedDraw> {
+    pub(crate) fn prepare_draw(
+        &self,
+        ctx: &RenderContext<'_>,
+        parent_world: Mat4,
+    ) -> Option<PreparedDraw> {
         if !self.visible {
             return None;
         }
 
         let (vertex_buffer, index_buffer, index_count, index_format) =
             self.geometry.ensure_gpu_buffers(ctx.device)?;
-        let model = self.model_matrix();
+        let model = parent_world * self.model_matrix();
 
         let mut guard = self
             .gpu
@@ -554,7 +558,11 @@ impl InstancedMesh {
         };
     }
 
-    pub(crate) fn prepare_draw(&self, ctx: &RenderContext<'_>) -> Option<PreparedDraw> {
+    pub(crate) fn prepare_draw(
+        &self,
+        ctx: &RenderContext<'_>,
+        parent_world: Mat4,
+    ) -> Option<PreparedDraw> {
         let active_count = self.count.min(self.max_count);
         if !self.visible || active_count == 0 {
             return None;
@@ -562,7 +570,7 @@ impl InstancedMesh {
 
         let (vertex_buffer, index_buffer, index_count, index_format) =
             self.geometry.ensure_gpu_buffers(ctx.device)?;
-        let model = self.model_matrix();
+        let model = parent_world * self.model_matrix();
 
         let mut gpu_guard = self
             .gpu

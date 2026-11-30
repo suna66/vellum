@@ -50,3 +50,4 @@ htmlcov/
 
 ##
 specs/
+.serena/

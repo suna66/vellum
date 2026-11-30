@@ -7,7 +7,7 @@ Detailed reference documentation for all public modules, types, and methods in t
 - [Renderer / RenderError](renderer.md) — `wgpu` surface lifecycle, offscreen `RenderTarget` switching, scissor rect, pipeline cache, and frame submission
 - [OrthographicCamera](camera.md) — Orthographic projection and view matrices with translation, rotation, and scale/flip
 - [Geometries, Textures, RenderTargets & Materials](geometry-and-material.md) — `PlaneGeometry`, `LineGeometry`, `Texture`, `RenderTarget`, `MeshBasicMaterial`, `ShaderMaterial`, and `LineBasicMaterial`
-- [Mesh / InstancedMesh / Scene](mesh-and-scene.md) — Single meshes, instanced meshes (with custom `vec4<f32>` attributes), and flat scene management
+- [Mesh / InstancedMesh / Group / Scene](mesh-and-scene.md) — Single meshes, instanced meshes (with custom `vec4<f32>` attributes), hierarchical `Group` nodes, and scene management
 
 ## Public Symbols (`vellum::*`)
 
@@ -33,9 +33,10 @@ Detailed reference documentation for all public modules, types, and methods in t
 | `LineBasicMaterial` | `vellum::materials` | Solid-color line material for `LineList` / `LineStrip` primitives |
 | `Mesh` | `vellum::mesh` | Standard single-instance 2D mesh or line object |
 | `InstancedMesh` | `vellum::mesh` | Instanced 2D mesh with per-instance transforms, colors, and custom `vec4<f32>` data |
-| `Scene` | `vellum::scene` | Flat container holding `Mesh` and `InstancedMesh` objects |
-| `SceneObject` | `vellum::scene` | Enum stored in `Scene` (`Mesh` or `InstancedMesh`) |
-| `ObjectId` | `vellum::scene` | Opaque handle identifying an object inside a `Scene` |
+| `Group` | `vellum::scene` | Hierarchical container node propagating transform and visibility to child objects |
+| `Scene` | `vellum::scene` | Scene container holding `Mesh`, `InstancedMesh`, and `Group` objects |
+| `SceneObject` | `vellum::scene` | Enum stored in `Scene` / `Group` (`Mesh`, `InstancedMesh`, or `Group`) |
+| `ObjectId` | `vellum::scene` | Opaque handle identifying an object inside a `Scene` or `Group` |
 
 ## Shared Pipeline Conventions
 

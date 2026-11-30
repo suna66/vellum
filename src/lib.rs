@@ -15,5 +15,5 @@ pub use materials::{
 pub use mesh::{InstancedMesh, Mesh};
 pub use render_target::RenderTarget;
 pub use renderer::{RenderError, Renderer};
-pub use scene::{ObjectId, Scene, SceneObject};
+pub use scene::{Group, ObjectId, Scene, SceneObject};
 pub use texture::{FilterMode, Texture, TextureError, WrapMode};
