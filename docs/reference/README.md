@@ -8,6 +8,7 @@ Detailed reference documentation for all public modules, types, and methods in t
 - [OrthographicCamera](camera.md) — Orthographic projection and view matrices with translation, rotation, and scale/flip
 - [Geometries, Textures, RenderTargets & Materials](geometry-and-material.md) — `PlaneGeometry`, `LineGeometry`, `Texture`, `RenderTarget`, `MeshBasicMaterial`, `ShaderMaterial`, and `LineBasicMaterial`
 - [Mesh / InstancedMesh / Group / Scene](mesh-and-scene.md) — Single meshes, instanced meshes (with custom `vec4<f32>` attributes), hierarchical `Group` nodes, and scene management
+- [Physics](physics.md) — `PhysicsWorld`, `ColliderShape`, `PhysicsBodyDesc`, `CollisionEvent`, and wireframe `PhysicsDebugStyle` (`rapier2d` integration)
 
 ## Public Symbols (`vellum::*`)
 
@@ -37,6 +38,14 @@ Detailed reference documentation for all public modules, types, and methods in t
 | `Scene` | `vellum::scene` | Scene container holding `Mesh`, `InstancedMesh`, and `Group` objects |
 | `SceneObject` | `vellum::scene` | Enum stored in `Scene` / `Group` (`Mesh`, `InstancedMesh`, or `Group`) |
 | `ObjectId` | `vellum::scene` | Opaque handle identifying an object inside a `Scene` or `Group` |
+| `PhysicsWorld` | `vellum::physics` | `rapier2d`-backed 2D physics world with `Scene` sync and wireframe debug groups |
+| `PhysicsBodyId` | `vellum::physics` | Opaque handle identifying a physics body in `PhysicsWorld` |
+| `PhysicsBodyDesc` | `vellum::physics` | Builder descriptor for creating rigid bodies, sensors, and mesh-fitted colliders |
+| `BodyType` | `vellum::physics` | Rigid-body motion type (`Dynamic` / `Fixed` / `KinematicPosition` / `KinematicVelocity`) |
+| `ColliderShape` | `vellum::physics` | 2D collider geometry (`Rect` / `Circle`) with `Mesh` fitting helpers |
+| `CollisionEvent` | `vellum::physics` | Collision / sensor overlap event emitted during `PhysicsWorld::step()` |
+| `CollisionEventKind` | `vellum::physics` | Event phase (`Started` / `Stopped`) |
+| `PhysicsDebugStyle` | `vellum::physics` | Wireframe debug colors and geometry options for `PhysicsWorld` |
 
 ## Shared Pipeline Conventions
 

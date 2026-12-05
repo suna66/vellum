@@ -945,12 +945,12 @@ mod tests {
             LineBasicMaterial::new().with_topology(LineTopology::LineStrip),
         );
 
-        let draw_a = mesh_a.prepare_draw(&ctx).unwrap();
-        let draw_b = mesh_b.prepare_draw(&ctx).unwrap();
-        let draw_inst = inst.prepare_draw(&ctx).unwrap();
-        let draw_shader = shader_mesh.prepare_draw(&ctx).unwrap();
-        let draw_line_list = line_list_mesh.prepare_draw(&ctx).unwrap();
-        let draw_line_strip = line_strip_mesh.prepare_draw(&ctx).unwrap();
+        let draw_a = mesh_a.prepare_draw(&ctx, Mat4::IDENTITY).unwrap();
+        let draw_b = mesh_b.prepare_draw(&ctx, Mat4::IDENTITY).unwrap();
+        let draw_inst = inst.prepare_draw(&ctx, Mat4::IDENTITY).unwrap();
+        let draw_shader = shader_mesh.prepare_draw(&ctx, Mat4::IDENTITY).unwrap();
+        let draw_line_list = line_list_mesh.prepare_draw(&ctx, Mat4::IDENTITY).unwrap();
+        let draw_line_strip = line_strip_mesh.prepare_draw(&ctx, Mat4::IDENTITY).unwrap();
 
         let target_format = wgpu::TextureFormat::Bgra8UnormSrgb;
         for draw in [
@@ -987,7 +987,7 @@ mod tests {
 
         // Switching from clamped [0, 1] to tiled repeat (> 1.0) rebuilds the bind group with Repeat sampler.
         mesh_a.as_basic_material_mut().unwrap().uv_repeat = Vec2::new(3.0, 3.0);
-        let draw_a_tiled = mesh_a.prepare_draw(&ctx).unwrap();
+        let draw_a_tiled = mesh_a.prepare_draw(&ctx, Mat4::IDENTITY).unwrap();
         assert_ne!(draw_a.bind_group, draw_a_tiled.bind_group);
     }
 
@@ -1071,13 +1071,10 @@ mod tests {
                 fallback_texture: &fallback,
                 texture_format: target_format,
             };
-            let draws: Vec<PreparedDraw> = scene
-                .objects()
-                .filter_map(|obj| match obj {
-                    SceneObject::Mesh(m) => m.prepare_draw(&ctx),
-                    SceneObject::InstancedMesh(i) => i.prepare_draw(&ctx),
-                })
-                .collect();
+            let mut draws = Vec::new();
+            for obj in scene.objects() {
+                collect_object_draws(obj, Mat4::IDENTITY, &ctx, &mut draws);
+            }
             for d in &draws {
                 pipeline_cache.ensure_pipeline(
                     &device,
